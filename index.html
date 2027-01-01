@@ -12,8 +12,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
   // Apply the saved theme before the page paints (avoids a flash of the wrong colours)
-  try { var t = (JSON.parse(localStorage.getItem('my-accounts-settings')) || {}).theme;
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  try { var c = JSON.parse(localStorage.getItem('my-accounts-settings')) || {}, t = c.theme, r = document.documentElement;
+        if (t === 'light' || t === 'dark') r.dataset.theme = t;
+        if (c.glass){ r.dataset.ui = 'glass'; r.dataset.mode = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } } catch (e) {}
   // The opening screen only shows when the app is launched, not when it is refreshed
   try { if (sessionStorage.getItem('ma-session')) document.documentElement.classList.add('nosplash'); } catch (e) {}
 </script>
@@ -91,8 +92,8 @@ main{padding:0 16px calc(100px + env(safe-area-inset-bottom))}
 .hr{height:1px;background:var(--line);margin:8px 6px}
 .mini{margin-left:auto;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .mini::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-#darkSw:checked+.mini{background:var(--acc)}
-#darkSw:checked+.mini::after{transform:translateX(18px)}
+#darkSw:checked+.mini,#glassSw:checked+.mini{background:var(--acc)}
+#darkSw:checked+.mini::after,#glassSw:checked+.mini::after{transform:translateX(18px)}
 .sidefoot{margin-top:auto;padding:16px 12px 0;font-size:12px;color:var(--muted)}
 .fab{position:fixed;right:18px;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));width:60px;height:60px;border-radius:20px;border:0;background:var(--acc);color:var(--on);display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer;z-index:6}
 .fab svg{width:28px;height:28px}
@@ -269,7 +270,8 @@ dialog .seg{margin-top:14px}
 .err{color:var(--out);font-size:14px;min-height:1.2em;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;box-shadow:var(--shadow);white-space:nowrap}
 @media (min-width:900px){.toast{bottom:32px}}
-.toast{display:flex;align-items:center;gap:14px}
+.toast{display:flex;align-items:center;gap:14px;touch-action:none;user-select:none;cursor:grab;animation:toastIn .25s cubic-bezier(.2,.9,.25,1)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,18px)}}
 .toast button{border:0;background:none;color:var(--acc);font-weight:800;cursor:pointer;padding:2px 4px;text-transform:uppercase;font-size:13px;letter-spacing:.3px}
 :root:not([data-theme=dark]) .toast button{color:#93c5fd}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .toast button{color:var(--acc)}}
@@ -339,9 +341,113 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
 #cfText{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+
+/* ==================================================================
+   Liquid Glass style (only active when <html data-ui="glass">).
+   Numbers sit on a calm page; only the lens, buttons, bar and menu are glass.
+   ================================================================== */
+.tabwrap,#topAdd,.clarity{display:none}
+:root[data-ui=glass]{
+  --bg:#f1ede5;--card:#fbf9f4;--text:#14161a;--muted:#605e58;--line:#ddd7cb;--soft:#e9e4d9;
+  --acc:#17191d;--acc2:#43464e;--on:#fff;--in:#08693f;--out:#b01f30;--tr:#1d4ed8;--warn:#b26a00;--inbg:#d9ebe0;--outbg:#f5dcdc;--trbg:#dce4f5;
+  --sp1:#2b2d33;--sp2:#101114;--splogo:#fff;--page:linear-gradient(165deg,#f7f4ee,#e5dfd4);color-scheme:light;
+  --gt:255,255,255;--ga:.16;
+  --rim:inset 1.2px 1.6px 1px -.4px #fff,inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.95),inset 0 0 0 .7px rgba(30,36,50,.15),inset 5px 7px 14px -9px rgba(40,48,70,.26),inset -6px -9px 16px -11px #fff,0 8px 20px rgba(50,44,30,.15);
+}
+:root[data-ui=glass][data-mode=dark]{
+  --bg:#131418;--card:#1d1e23;--text:#f5f5f7;--muted:#a5a7b0;--line:#31333b;--soft:#282a31;
+  --acc:#f5f5f7;--acc2:#c9cbd3;--on:#14161a;--in:#8df0bd;--out:#ffaaa5;--tr:#a9c8ff;--warn:#ffcf70;--inbg:#1d3a2d;--outbg:#452526;--trbg:#22304a;
+  --page:linear-gradient(165deg,#1d1e22,#0f1013);color-scheme:dark;--ga:.05;
+  --rim:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.82),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),inset 6px 8px 14px -10px rgba(255,255,255,.42),inset -6px -9px 16px -11px rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.3);
+}
+[data-ui=glass] body{background:transparent}
+[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--page)}
+[data-ui=glass] [data-gl],[data-ui=glass] .kk,[data-ui=glass] .mnav .iconbtn{box-shadow:var(--rim);border:0}
+[data-ui=glass] [data-gl]{background:rgba(var(--gt),calc(var(--ga) + var(--ft,0)))}
+[data-ui=glass] .iconbtn{color:var(--text);width:44px;height:44px}
+[data-ui=glass] .top{padding-bottom:16px}
+[data-ui=glass] .btn,[data-ui=glass] .kk{border-radius:99px}
+[data-ui=glass] .card{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+[data-ui=glass][data-mode=dark] .card{box-shadow:none}
+[data-ui=glass] .fab{display:none!important}
+[data-ui=glass] .toast button{color:#93c5fd!important}
+[data-ui=glass][data-mode=dark] .toast button{color:#1d4ed8!important}
+
+/* dashboard */
+.gk{font-size:13px;font-weight:600;color:var(--muted);padding-left:4px}
+.gbal{font-weight:800;letter-spacing:-.055em;line-height:1.08;font-size:84px;white-space:nowrap;font-variant-numeric:tabular-nums;transform-origin:0 50%}
+.gbal small{font-size:.42em;letter-spacing:-.02em}
+.gother{font-size:15px;font-weight:700;padding-left:4px}
+.gflow{display:flex;flex-wrap:wrap;gap:2px 18px;padding:5px 4px 0;font-size:15.5px;font-weight:750;cursor:pointer;font-variant-numeric:tabular-nums}
+.galert{display:flex;align-items:center;gap:9px;margin-top:11px;padding:4px;font-size:14px;font-weight:650;cursor:pointer;min-height:40px}
+.galert svg{width:18px;height:18px;flex:none}.galert span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glist{position:relative;margin:8px -8px 0}
+.grow1{display:flex;align-items:center;gap:12px;height:60px;padding:0 30px;cursor:pointer}
+.grow1>div:first-child{flex:1;min-width:0}
+.grow1 .n{font-size:18px;font-weight:750;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.grow1 .sm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow1 .a{font-size:18px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rlens{--ga:0!important;position:absolute;left:0;right:0;top:-2px;height:64px;border-radius:32px;pointer-events:none}
+.gqa{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.gqa button{height:54px;border-radius:27px;border:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;font-weight:700;cursor:pointer;padding:0 6px;white-space:nowrap}
+.gqa svg{width:19px;height:19px;flex:none}
+@media (max-width:350px){.gqa button{font-size:13px;gap:4px}.gqa svg{width:16px;height:16px}}
+
+/* expanding tab bar (phones) */
+@media (max-width:899px){
+  [data-ui=glass] .tabwrap{display:block;position:fixed;left:50%;bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));width:min(330px,calc(100vw - 36px));height:62px;margin-left:calc(min(330px,100vw - 36px) / -2);z-index:6}
+  .tabwrap>*{position:absolute}
+  .tabbar{inset:0;border-radius:31px;--ga:.5}
+  [data-ui=glass][data-mode=dark] .tabbar{--gt:38,41,49;--ga:.62}
+  [data-ui=glass] .tablens{box-shadow:var(--rim);background:rgba(255,255,255,.55)}
+  [data-ui=glass][data-mode=dark] .tablens{background:rgba(255,255,255,.15)}
+  [data-ui=glass] .tabwrap::before{content:"";position:absolute;left:-40px;right:-40px;top:-26px;bottom:-40px;pointer-events:none;background:linear-gradient(transparent,var(--bg) 62%);opacity:.9}
+  .tabwrap button{top:6px;height:50px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer;overflow:hidden;white-space:nowrap}
+  [data-ui=glass] .tabwrap button{transition:left .28s cubic-bezier(.3,.9,.3,1),width .28s cubic-bezier(.3,.9,.3,1)}
+  .tabwrap button:active{transform:none!important}
+  .tabwrap svg{width:22px;height:22px;flex:none}
+  .tabwrap button span{display:none}.tabwrap button.on{color:var(--text)}.tabwrap button.on span{display:inline}
+  .tablens{top:6px;height:50px;border-radius:25px;pointer-events:none;transition:left .28s cubic-bezier(.3,.9,.3,1)}
+  [data-ui=glass] #topAdd:not([hidden]){display:grid}
+  [data-ui=glass] main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+}
+
+/* menu: smoked clear glass with white text, in light and dark */
+[data-ui=glass] .side{--text:#fff;--muted:rgba(255,255,255,.76);--line:rgba(255,255,255,.18);--soft:rgba(255,255,255,.17);--acc:#fff;--on:#15171b;--out:#ffb4af;--outbg:rgba(255,120,110,.24);
+  --sa:calc(.55 + var(--ft,0)*1.75);color:#fff;
+  background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 26%,transparent 48%,transparent 74%,rgba(255,255,255,.10)),rgba(20,24,30,var(--sa));
+  box-shadow:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.8),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),inset 9px 12px 22px -12px rgba(255,255,255,.55),inset -10px -14px 26px -16px rgba(255,255,255,.45),0 14px 40px rgba(0,0,0,.35);border:0}
+[data-ui=glass][data-mode=dark] .side{--sa:calc(.46 + var(--ft,0)*2)}
+[data-ui=glass] .side .nav.on{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1));box-shadow:inset 1px 1.3px 1px -.4px rgba(255,255,255,.85),inset -1px -1.3px 1px -.4px rgba(255,255,255,.45),inset 0 0 0 .7px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.18)}
+[data-ui=glass] .side .navr{font-size:12px}
+[data-ui=glass] .side .nav{color:#fff;padding-top:9px;padding-bottom:9px;border-radius:22px}
+[data-ui=glass] .side .mini::after{background:#fff}
+[data-ui=glass] .side input:checked+.mini::after{background:#17191d}
+[data-ui=glass] .side .addbtn{background:#fff;color:#15171b}
+@media (max-width:899px){
+  [data-ui=glass] .side{top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));left:10px;width:min(296px,84vw);border-radius:32px;padding:20px 12px 12px;scrollbar-width:none;transform:translateX(calc(-100% - 40px));transition:transform .42s cubic-bezier(.25,1.22,.4,1)}
+  [data-ui=glass] .side.open{transform:none}
+  [data-ui=glass] .scrim{background:rgba(10,12,16,.28)}
+}
+@media (min-width:900px){
+  [data-ui=glass] .app{grid-template-columns:300px 1fr}
+  [data-ui=glass] .side{top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px;border-radius:30px;padding:20px 14px}
+  [data-ui=glass] main{padding-left:48px}
+  /* soft neutral bands behind the menu, so there is something for the glass to bend */
+  [data-ui=glass] body::after{content:"";position:fixed;z-index:-1;left:0;top:0;bottom:0;width:330px;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 70px,rgba(70,66,58,.28) 120px 150px,transparent 205px 250px);-webkit-mask:linear-gradient(90deg,transparent 2%,#000 12%,#000 82%,transparent 93%);mask:linear-gradient(90deg,transparent 2%,#000 12%,#000 82%,transparent 93%)}
+  [data-ui=glass][data-mode=dark] body::after{background:repeating-linear-gradient(118deg,transparent 0 70px,rgba(255,255,255,.2) 120px 150px,transparent 205px 250px)}
+}
+[data-ui=glass] .clarity{display:block;padding:2px 14px 6px}
+.clarity .between{font-size:12px;color:rgba(255,255,255,.76);font-weight:600}
+.clarity input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;margin:0;background:transparent;touch-action:none}
+.clarity input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+.clarity input::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+.clarity input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:24px;margin-top:-9px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.clarity input::-moz-range-thumb{width:38px;height:24px;border:0;border-radius:99px;background:#fff}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="glDefs"></defs></svg>
 
 <div id="splash">
   <div class="logo">Rs</div>
@@ -351,7 +457,7 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 </div>
 
 <div class="app">
-  <aside class="side" id="side">
+  <aside class="side" id="side" data-glside data-b="30" data-m="52">
     <div class="brand"><i>Rs</i><div><div>My Accounts</div><div class="sm" id="sideGreet"></div></div></div>
     <button class="nav" data-page="home"><span data-icon="home"></span>Dashboard</button>
     <button class="nav" data-page="accounts"><span data-icon="wallet"></span>Accounts<span class="navr" id="navAccN"></span></button>
@@ -366,6 +472,8 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
     <div class="hr"></div>
     <button class="nav" data-page="backup"><span data-icon="save"></span>Backup &amp; export<span class="navr" id="navBk"></span></button>
     <label class="nav"><span data-icon="moon"></span>Dark mode<input type="checkbox" id="darkSw" hidden><i class="mini"></i></label>
+    <label class="nav"><span data-icon="drop"></span>Liquid Glass<input type="checkbox" id="glassSw" hidden><i class="mini"></i></label>
+    <div class="clarity"><input type="range" id="frost" min="0" max="100" step="1" aria-label="Glass, from clear to frosted"><div class="between"><span>Clear</span><span>Frosted</span></div></div>
     <button class="nav" data-page="settings"><span data-icon="gear"></span>Settings</button>
     <button class="btn primary addbtn" data-act="add">+ Add transaction</button>
     <div class="sidefoot">Version <span id="sideVer"></span> · Offline · Private</div>
@@ -373,9 +481,10 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 
   <main>
     <div class="top">
-      <button class="iconbtn menubtn" data-act="menu" aria-label="Open menu"><span data-icon="menu"></span></button>
+      <button class="iconbtn menubtn" data-gl data-act="menu" aria-label="Open menu"><span data-icon="menu"></span></button>
       <div class="grow"><div class="sm" id="greet"></div><h1 id="title">My Accounts</h1></div>
-      <button class="iconbtn" id="topEye" data-act="eye" aria-label="Show or hide balances"></button>
+      <button class="iconbtn" id="topAdd" data-gl data-act="add" aria-label="Add"><span data-icon="plus"></span></button>
+      <button class="iconbtn" id="topEye" data-gl data-act="eye" aria-label="Show or hide balances"></button>
     </div>
 
     <section id="pg-home"></section>
@@ -418,7 +527,7 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
     <section id="pg-settings" hidden>
       <div class="card pad set">
         <h3>Appearance</h3>
-        <p>Light uses Graphite Mono, dark uses Plum Night.</p>
+        <p id="themeNote"></p>
         <div class="seg">
           <input type="radio" name="theme" id="thS" value="system"><label for="thS">Auto</label>
           <input type="radio" name="theme" id="thL" value="light"><label for="thL">Light</label>
@@ -451,6 +560,14 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
   </main>
 </div>
 
+<nav class="tabwrap" id="tabwrap" aria-label="Main pages">
+  <div class="tabbar" data-gl data-m="26" data-min=".62"></div>
+  <div class="tablens" id="tablens"></div>
+  <button data-page="home" aria-label="Home"><span data-icon="home"></span><span>Home</span></button>
+  <button data-page="activity" aria-label="Activity"><span data-icon="list"></span><span>Activity</span></button>
+  <button data-page="reports" aria-label="Reports"><span data-icon="chart"></span><span>Reports</span></button>
+  <button data-page="calendar" aria-label="Calendar"><span data-icon="cal"></span><span>Calendar</span></button>
+</nav>
 <div class="scrim" id="scrim" data-act="closeMenu"></div>
 <button class="fab" id="fab" data-act="add" aria-label="Add transaction"><span data-icon="plus"></span></button>
 
@@ -624,7 +741,7 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 </dialog>
 
 <script>
-const VERSION = '1.6';
+const VERSION = '1.7.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Icons ---------- */
@@ -641,6 +758,7 @@ const I = {
   menu: svg('<path d="M4 6h16M4 12h16M4 18h16"/>'),
   cal: svg('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/>'),
   hand: svg('<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/>'),
+  drop: svg('<path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z"/>'),
   repeat: svg('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'),
   star: svg('<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>'),
   csv: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>'),
@@ -670,7 +788,7 @@ let db = (() => {
   try { const d = JSON.parse(store.get(KEY)); if (d && Array.isArray(d.accounts) && Array.isArray(d.txns)) return d; } catch(e){}
   return { accounts: [], txns: [] };
 })();
-let cfg = Object.assign({ theme: 'system', hideOnOpen: true, name: '', lastBackup: null, currency: 'Rs' },
+let cfg = Object.assign({ theme: 'system', hideOnOpen: true, name: '', lastBackup: null, currency: 'Rs', glass: false, frost: 0 },
   (() => { try { return JSON.parse(store.get(SKEY)) || {}; } catch(e){ return {}; } })());
 function save(){ store.set(KEY, JSON.stringify(db)); render(); }
 function saveCfg(){ store.set(SKEY, JSON.stringify(cfg)); }
@@ -754,15 +872,50 @@ async function fixCurrency(){
 }
 const inCur = (t, cur) => { const a = accById(t.acc); return a && a.cur === cur; };
 
-function toast(msg, undo){   // optional Undo button, shown for 6 seconds
+// Short message at the bottom. With undo, it shows an Undo button for 6 seconds.
+// Swipe it left, right or down to dismiss it straight away.
+function toast(msg, undo){
   $$('.toast').forEach(t => t.remove());
   const t = document.createElement('div'); t.className = 'toast';
   const span = document.createElement('span'); span.textContent = msg; t.appendChild(span);
+  let timer = null, gone = false;
+  const dismiss = (dx = 0, dy = 40) => {
+    if (gone) return; gone = true; clearTimeout(timer);
+    t.style.animation = 'none';
+    t.style.transition = 'transform .22s ease, opacity .22s ease';
+    t.style.transform = `translate(calc(-50% + ${dx}px), ${dy}px)`; t.style.opacity = '0';
+    setTimeout(() => t.remove(), 230);
+  };
+  const startTimer = ms => { clearTimeout(timer); timer = setTimeout(() => dismiss(), ms); };
   if (undo){
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo';
-    b.onclick = () => { t.remove(); undo(); }; t.appendChild(b);
+    b.onclick = () => { gone = true; clearTimeout(timer); t.remove(); undo(); }; t.appendChild(b);
   }
-  document.body.appendChild(t); setTimeout(() => t.remove(), undo ? 6000 : 2200);
+  // swipe to dismiss
+  let sx = null, sy = 0, mx = 0, my = 0;
+  t.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    sx = e.clientX; sy = e.clientY; mx = my = 0; clearTimeout(timer);
+    try { t.setPointerCapture(e.pointerId); } catch(_){}
+    t.style.animation = 'none'; t.style.transition = 'none';
+  });
+  t.addEventListener('pointermove', e => {
+    if (sx === null) return;
+    mx = e.clientX - sx; my = Math.max(0, e.clientY - sy);
+    t.style.transform = `translate(calc(-50% + ${mx}px), ${my}px)`;
+    t.style.opacity = String(Math.max(.25, 1 - (Math.abs(mx) + my * 1.5) / 240));
+  });
+  const end = () => {
+    if (sx === null) return; sx = null;
+    if (Math.abs(mx) > 60 || my > 30) dismiss(Math.abs(mx) > 60 ? Math.sign(mx) * 420 : mx, my > 30 ? 140 : my);
+    else {   // not far enough: spring back and keep showing for a moment
+      t.style.transition = 'transform .2s ease, opacity .2s ease';
+      t.style.transform = 'translate(-50%, 0)'; t.style.opacity = '1';
+      startTimer(undo ? 3000 : 1500);
+    }
+  };
+  t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
+  document.body.appendChild(t); startTimer(undo ? 6000 : 2200);
 }
 
 /* ---------- In-app confirmation (replaces the browser's pop-up) ---------- */
@@ -811,7 +964,82 @@ function applyTheme(){
   const r = document.documentElement;
   if (cfg.theme === 'light' || cfg.theme === 'dark') r.dataset.theme = cfg.theme; else delete r.dataset.theme;
   const dark = cfg.theme === 'dark' || (cfg.theme === 'system' && darkMQ.matches);
-  $('meta[name=theme-color]').content = dark ? '#140e1a' : '#f2f2f2';
+  if (cfg.glass){ r.dataset.ui = 'glass'; r.dataset.mode = dark ? 'dark' : 'light'; } else { delete r.dataset.ui; delete r.dataset.mode; }
+  $('meta[name=theme-color]').content = cfg.glass ? (dark ? '#1d1e22' : '#f7f4ee') : dark ? '#140e1a' : '#f2f2f2';
+}
+
+/* ---------- Liquid Glass: glass that really bends what is behind it ----------
+   Each glass shape gets a small "lens map" picture that tells the browser how far to shift every pixel.
+   Works in Chrome, Edge and Samsung Internet; other browsers get lightly blurred glass instead. */
+const CAN_BEND = /Chrom(e|ium)\//.test(navigator.userAgent);
+const lensMaps = {};
+let glSeq = 0, glFilters = {};
+function lensMap(w, h, r, b, m, z){
+  const key = [w, h, r, b, m, z].join(); if (lensMaps[key]) return lensMaps[key];
+  const q = w * h < 60000 ? 2 : 1, W = w * q, H = h * q, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), im = x.createImageData(W, H), D = new Float32Array(W * H * 2), hx = w / 2 - r, hy = h / 2 - r; let mx = 1;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++){
+    const px = (i + .5) / q - w / 2, py = (j + .5) / q - h / 2, qx = Math.abs(px) - hx, qy = Math.abs(py) - hy; let nx, ny, d;
+    if (qx > 0 && qy > 0){ const l = Math.hypot(qx, qy) || 1; nx = qx / l; ny = qy / l; d = r - l; } else if (qx > qy){ nx = 1; ny = 0; d = r - qx; } else { nx = 0; ny = 1; d = r - qy; }
+    nx *= Math.sign(px) || 1; ny *= Math.sign(py) || 1;
+    const t = Math.min(1, Math.max(0, 1 - d / b)), g = (1 - Math.sqrt(1 - t * t)) * m, o = (j * W + i) * 2;   // steeper bend near the rim
+    D[o] = -nx * g - px * z; D[o + 1] = -ny * g - py * z; mx = Math.max(mx, Math.abs(D[o]), Math.abs(D[o + 1]));
+  }
+  for (let n = 0; n < W * H; n++){ im.data[n * 4] = 127.5 + 127.5 * D[n * 2] / mx; im.data[n * 4 + 1] = 127.5 + 127.5 * D[n * 2 + 1] / mx; im.data[n * 4 + 2] = 128; im.data[n * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0);
+  return lensMaps[key] = { url: c.toDataURL(), s: mx * 2 };
+}
+function glassOn(el, minFrost = 0){
+  const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+  const o = el.dataset, f = Math.min(+(o.max || 1), Math.max((cfg.frost || 0) / 100, minFrost, +(o.min || 0)));
+  el.style.setProperty('--ft', (f * f * .2).toFixed(3));
+  const blur = (.3 + f * f * 11).toFixed(2);
+  if (!CAN_BEND){ el.style.backdropFilter = el.style.webkitBackdropFilter = f || !o.max ? `blur(${(1.5 + f * 13).toFixed(1)}px)` : 'none'; return; }
+  const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), b = Math.min(r, +(o.b || 24)), m = +(o.m || 32);
+  let z = +(o.z || 0); if (z) z = Math.max(0, Math.min(z, 1 - (w / 2 - 30) / (w / 2 - b - 3)));   // never push text past the rim
+  const key = [w, h, r, b, m, z.toFixed(4), blur].join();
+  if (!glFilters[key]){
+    const M = lensMap(w, h, r, b, m, +z.toFixed(4)), id = glFilters[key] = 'gl' + (++glSeq);
+    $('#glDefs').insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="s"/><feImage href="${M.url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="s" in2="m" scale="${M.s.toFixed(2)}" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+  }
+  el.style.backdropFilter = `url(#${glFilters[key]})`;
+}
+function refreshGlass(reset){
+  if (reset || !cfg.glass){ $('#glDefs').innerHTML = ''; glFilters = {}; }
+  if (!cfg.glass){ $$('[data-gl],[data-glside]').forEach(el => { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; }); return; }
+  $$('[data-gl]').forEach(el => glassOn(el));
+  glassOn(side, .74);   // the menu keeps a little blur so its text stays clear
+}
+let glTimer;
+addEventListener('resize', () => { if (!cfg.glass) return; clearTimeout(glTimer); glTimer = setTimeout(() => { fitBalance(); placeTabs(); refreshGlass(true); }, 120); });
+
+// bubble press: the button itself swells under the finger, then wobbles back. Nothing is drawn around it.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let pressed = null;
+const swell = el => Math.max(.03, Math.min(.12, 9 / (el.offsetWidth || 90)));
+function wobble(el, k){
+  if (calm.matches) return;
+  el.animate([{ scale: 1 + k }, { scale: 1 - k * .55 }, { scale: 1 + k * .28 }, { scale: 1 }], { duration: 440, easing: 'ease-out' });
+}
+addEventListener('pointerdown', e => {
+  if (!cfg.glass || calm.matches || e.button || !e.target.closest) return;
+  let el = e.target.closest('button,.nav'); if (!el || el.disabled || el.closest('.toast')) return;
+  if (el.closest('.tabwrap')){ if (!el.classList.contains('on')) return; el = $('#tablens'); }
+  const k = swell(el); pressed = { el, k, a: el.animate([{ scale: 1 }, { scale: 1 + k }], { duration: 150, easing: 'ease-out', fill: 'forwards' }) };
+}, true);
+const release = () => { if (!pressed) return; const { el, k, a } = pressed; pressed = null; a.cancel(); wobble(el, k); };
+['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, release, true));
+
+// expanding tab bar: the open tab is wide and shows its name
+const TABS = ['home', 'activity', 'reports', 'calendar'];
+function placeTabs(){
+  const wrap = $('#tabwrap'), W = wrap.offsetWidth; if (!W) return;
+  const was = $('#tablens').style.left, on = TABS.indexOf(page), pad = 6, open = 118, w = on < 0 ? (W - pad * 2) / 4 : (W - pad * 2 - open) / 3; let x = pad;
+  TABS.forEach((p, i) => { const b = wrap.querySelector(`[data-page=${p}]`), bw = i === on ? open : w;
+    b.style.left = x + 'px'; b.style.width = bw + 'px'; b.classList.toggle('on', i === on); b.setAttribute('aria-current', i === on ? 'page' : 'false');
+    if (i === on) Object.assign($('#tablens').style, { left: x + 'px', width: open + 'px' }); x += bw; });
+  $('#tablens').hidden = on < 0;
+  if (was && on >= 0 && was !== $('#tablens').style.left) wobble($('#tablens'), .09);
 }
 const onSystemTheme = () => { applyTheme(); if (typeof updateSide === 'function') updateSide(); };
 darkMQ.addEventListener ? darkMQ.addEventListener('change', onSystemTheme) : darkMQ.addListener(onSystemTheme);
@@ -867,10 +1095,14 @@ function onBack(){
 addEventListener('popstate', onBack);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 let touchX = null;   // swipe left to close
-side.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+side.addEventListener('touchstart', e => { touchX = e.target.id === 'frost' ? null : e.touches[0].clientX; }, { passive: true });
 side.addEventListener('touchend', e => { if (touchX !== null && e.changedTouches[0].clientX - touchX < -60) closeMenu(); touchX = null; });
 
 const isDark = () => cfg.theme === 'dark' || (cfg.theme === 'system' && darkMQ.matches);
+$('#glassSw').onchange = e => { cfg.glass = e.target.checked; saveCfg(); applyTheme(); render(); refreshGlass(true); };
+let frostRaf;
+$('#frost').oninput = e => { cfg.frost = +e.target.value; cancelAnimationFrame(frostRaf); frostRaf = requestAnimationFrame(() => refreshGlass(true)); };
+$('#frost').onchange = () => saveCfg();
 $('#darkSw').onchange = e => { cfg.theme = e.target.checked ? 'dark' : 'light'; saveCfg(); applyTheme(); render(); };
 
 function greeting(){
@@ -887,7 +1119,7 @@ function updateSide(){
   const openLoans = Object.values(loanPeople()).filter(p => p.bal).length;
   $('#navLoan').textContent = openLoans ? `${openLoans} open` : '';
   $('#navBk').textContent = !cfg.lastBackup ? 'Never' : daysSince(cfg.lastBackup) === 0 ? 'Today' : daysSince(cfg.lastBackup) === 1 ? 'Yesterday' : `${daysSince(cfg.lastBackup)} days ago`;
-  $('#darkSw').checked = isDark();
+  $('#darkSw').checked = isDark(); $('#glassSw').checked = !!cfg.glass; $('#frost').value = cfg.frost || 0;
   $('#sideVer').textContent = VERSION;
 }
 
@@ -896,13 +1128,15 @@ function render(){
   $('#greet').hidden = page !== 'home';
   $('#title').textContent = TITLES[page];
   $('#topEye').innerHTML = hidden ? I.eyeoff : I.eye;
-  $('#topEye').hidden = ['settings', 'backup', 'categories', 'recurring'].includes(page) || (page === 'home' && db.accounts.length > 0);
+  $('#topEye').hidden = ['settings', 'backup', 'categories', 'recurring'].includes(page) || (page === 'home' && db.accounts.length > 0 && !cfg.glass);
   $('#fab').hidden = ['settings', 'backup'].includes(page);
   $('#fab').dataset.act = page === 'loans' ? 'addLoan' : 'add';
+  $('#topAdd').hidden = page === 'home' || $('#fab').hidden; $('#topAdd').dataset.act = page === 'accounts' ? 'addAcc' : page === 'categories' ? 'addCat' : page === 'recurring' ? 'addRec' : $('#fab').dataset.act;
   updateSide();
   ({ home: renderHome, accounts: renderAccounts, activity: renderActivity, calendar: renderCalendar, reports: renderReports, budgets: renderBudgets,
      loans: renderLoans, recurring: renderRecurring, categories: renderCategories, backup: renderBackup, settings: renderSettings })[page]();
   if (page === 'loans' && loanPerson) $('#title').textContent = loanPerson;
+  if (cfg.glass){ placeTabs(); refreshGlass(); }
 }
 
 /* ---------- Rows ---------- */
@@ -1003,6 +1237,7 @@ function renderHome(){
     : `<div class="flow"><b style="flex:1;background:var(--line)"></b></div>`;
   const net = inM - outM;
 
+  if (cfg.glass){ glassHome(el, { total: tot[main] || 0, main, others, tot, inM, outM, items }); return; }
   el.innerHTML = `
     <div class="hero">
       <div class="k">Total balance</div>
@@ -1032,6 +1267,46 @@ function renderHome(){
     ${last ? `<div class="card list">${txRow(last)}</div>` : `<div class="card empty">No transactions yet. Tap Income or Expense to add one.</div>`}`;
 }
 
+
+/* ---------- Dashboard in Liquid Glass: numbers on the page, read through a glass lens ---------- */
+const plain = (m, cur, main) => {   // no currency symbol unless it isn't the main currency, decimals only when needed
+  if (hidden) return '<span class="hidden-val">••••</span>';
+  return (cur && cur !== main ? esc(sym(cur)) : '') + (Math.abs(m) / 100).toLocaleString('en-GB', Math.abs(m) % 100 ? { minimumFractionDigits: 2 } : {});
+};
+function glassHome(el, { total, main, others, tot, inM, outM, items }){
+  const [whole, dec] = (Math.abs(total) / 100).toFixed(2).split('.');
+  const big = hidden ? '••••••' : (total < 0 ? '−' : '') + Number(whole).toLocaleString('en-GB') + (dec === '00' ? '' : `<small>.${dec}</small>`);
+  const rows = [...db.txns].sort(byDate).reverse().slice(0, 5);
+  const row = t => {
+    const a = accById(t.acc), to = accById(t.to), c = catById(t.cat), cur = a ? a.cur : main;
+    const where = t.type === 'tr' ? `${a ? a.name : '?'} → ${to ? to.name : '?'}` : a ? a.name : '?';
+    const sub = [t.loan ? t.desc : t.desc && c ? c.name : '', where, shortDate(t.date)].filter(Boolean).join(' · ');
+    return `<div class="grow1" data-lrow data-tx="${t.id}"><div><div class="n">${esc(txLabel(t))}</div><div class="sm">${esc(sub)}</div></div>
+      <div class="a ${hidden ? '' : t.type}">${hidden ? '' : t.type === 'in' ? '+' : t.type === 'out' ? '−' : ''}${plain(t.amount, cur, main)}</div></div>`;
+  };
+  const first = items[0];
+  el.innerHTML = `
+    <div class="gk">Total balance · ${esc(main)}</div>
+    <div class="gbal">${big}</div>
+    ${others.map(c => `<div class="gother">+ ${money(tot[c], c)}</div>`).join('')}
+    <div class="gflow" data-page="reports"><span class="in">In ${plain(inM)}</span><span class="out">Out ${plain(outM)}</span><span style="color:var(--muted);font-weight:600">${monthName(thisMonth(), { month: 'long' })}</span></div>
+    ${first ? `<div class="galert" ${first.act ? `data-act="${first.act}"` : `data-page="${first.page}"`}><span>${first.icon}</span><span>${first.title}</span><span style="margin-left:auto;color:var(--muted)">›</span></div>` : ''}
+    ${rows.length ? `<div class="glist" id="glist">${rows.map(row).join('')}<div class="rlens" id="rlens" data-gl data-z=".06" data-b="12" data-m="7" data-max="0" aria-hidden="true"></div></div>`
+      : `<div class="empty">No transactions yet. Tap Income or Expense to add one.</div>`}
+    <div class="gqa">${[['in', 'Income'], ['out', 'Expense'], ['tr', 'Transfer']].map(a => `<button data-gl data-act="${a[0]}">${I[a[0]]}${a[1]}</button>`).join('')}</div>
+    ${favsHTML()}
+    ${recapHTML(main)}
+    ${items.length > 1 ? `<div class="sec">Also needs attention</div><div class="card list">${items.slice(1).map(x => `<div class="li" ${x.act ? `data-act="${x.act}"` : `data-page="${x.page}"`}><div class="tic" style="background:${x.bg}">${x.icon}</div>
+      <div class="li-main"><div class="nm" style="white-space:normal">${x.title}</div><div class="sm">${x.sub}</div></div><span class="sm">›</span></div>`).join('')}</div>` : ''}`;
+  fitBalance();
+}
+// the balance fills the width, whatever its length
+function fitBalance(){
+  const b = $('.gbal'); if (!b) return;
+  b.style.fontSize = '84px'; const room = b.clientWidth, need = b.scrollWidth;
+  const r = document.createRange(); r.selectNodeContents(b); const w = Math.max(r.getBoundingClientRect().width, need > room ? need : 0);
+  b.style.fontSize = Math.max(30, Math.min(84, 84 * (room - 4) / w)).toFixed(1) + 'px';
+}
 
 /* ---------- Favourites (one-tap add) ---------- */
 const typeName = t => t === 'in' ? 'Income' : t === 'out' ? 'Expense' : 'Transfer';
@@ -1490,6 +1765,7 @@ function renderCategories(){
 
 /* ---------- Settings ---------- */
 function renderSettings(){
+  $('#themeNote').textContent = cfg.glass ? 'Liquid Glass is on. You can switch back to the classic look in the menu.' : 'Light uses Graphite Mono, dark uses Plum Night. Liquid Glass can be turned on in the menu.';
   $$('input[name=theme]').forEach(r => r.checked = r.value === cfg.theme);
   $('#hideOnOpen').checked = !!cfg.hideOnOpen;
   $('#userName').value = cfg.name || '';
@@ -1972,7 +2248,7 @@ document.addEventListener('click', e => {
   switch (d.act){
     case 'eye': hidden = !hidden; render(); saveSession(); break;
     case 'addAcc': openAcc(); break;
-    case 'addCat': openCat(null, d.type); break;
+    case 'addCat': openCat(null, d.type || 'out'); break;
     case 'add': openTxn(); break;
     case 'in': case 'out': case 'tr': openTxn(null, d.act); break;
     case 'export': exportBackup(); break;
@@ -2009,6 +2285,7 @@ const hs = history.state || {};
 if (hs.guard){ /* already in place */ }
 else if (hs.root) pushGuard();
 else { try { history.replaceState({ root: 1 }, ''); } catch(e){} pushGuard(); }
+if (cfg.glass) requestAnimationFrame(() => { placeTabs(); fitBalance(); refreshGlass(true); });
 const splash = $('#splash');
 if (session){ splash.remove(); }
 else {

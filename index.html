@@ -348,22 +348,20 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
    ================================================================== */
 .tabwrap,#topAdd,.clarity{display:none}
 :root[data-ui=glass]{
-  --bg:#f1ede5;--card:#fbf9f4;--text:#14161a;--muted:#605e58;--line:#ddd7cb;--soft:#e9e4d9;
+  --bg:#efebe3;--card:#fbf9f4;--text:#14161a;--muted:#605e58;--line:#ddd7cb;--soft:#e9e4d9;
   --acc:#17191d;--acc2:#43464e;--on:#fff;--in:#08693f;--out:#b01f30;--tr:#1d4ed8;--warn:#b26a00;--inbg:#d9ebe0;--outbg:#f5dcdc;--trbg:#dce4f5;
-  --sp1:#2b2d33;--sp2:#101114;--splogo:#fff;--page:linear-gradient(165deg,#f7f4ee,#e5dfd4);color-scheme:light;
+  --sp1:#2b2d33;--sp2:#101114;--splogo:#fff;--page:#efebe3;color-scheme:light;
   --gt:255,255,255;--ga:.16;
-  --rim:inset 1.2px 1.6px 1px -.4px #fff,inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.95),inset 0 0 0 .7px rgba(30,36,50,.15),inset 5px 7px 14px -9px rgba(40,48,70,.26),inset -6px -9px 16px -11px #fff,0 8px 20px rgba(50,44,30,.15);
+  --rim:inset 1.3px 1.7px 0 -.4px #fff,inset -1.3px -1.7px 0 -.4px rgba(255,255,255,.95),inset 0 0 0 .8px rgba(30,36,50,.17),0 4px 9px rgba(50,44,30,.13);
 }
 :root[data-ui=glass][data-mode=dark]{
-  --bg:#131418;--card:#1d1e23;--text:#f5f5f7;--muted:#a5a7b0;--line:#31333b;--soft:#282a31;
+  --bg:#151619;--card:#1d1e23;--text:#f5f5f7;--muted:#a5a7b0;--line:#31333b;--soft:#282a31;
   --acc:#f5f5f7;--acc2:#c9cbd3;--on:#14161a;--in:#8df0bd;--out:#ffaaa5;--tr:#a9c8ff;--warn:#ffcf70;--inbg:#1d3a2d;--outbg:#452526;--trbg:#22304a;
-  --page:linear-gradient(165deg,#1d1e22,#0f1013);color-scheme:dark;--ga:.05;
-  --rim:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.82),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),inset 6px 8px 14px -10px rgba(255,255,255,.42),inset -6px -9px 16px -11px rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.3);
+  --page:#151619;color-scheme:dark;--ga:.05;
+  --rim:inset 1.2px 1.5px 0 -.5px rgba(255,255,255,.6),inset -1.2px -1.5px 0 -.5px rgba(255,255,255,.32),inset 0 0 0 .8px rgba(255,255,255,.17),0 4px 9px rgba(0,0,0,.25);
 }
 [data-ui=glass] body{background:transparent}
-[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--ribbons),var(--page)}
-:root[data-ui=glass]{--ribbons:repeating-linear-gradient(118deg,transparent 0 60px,rgba(92,84,70,.17) 105px 128px,transparent 172px 205px,rgba(255,255,255,.75) 236px 250px,transparent 290px)}
-:root[data-ui=glass][data-mode=dark]{--ribbons:repeating-linear-gradient(118deg,transparent 0 60px,rgba(255,255,255,.105) 105px 128px,transparent 172px 205px,rgba(0,0,0,.4) 236px 250px,transparent 290px)}
+[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;will-change:transform;background:var(--page)}
 [data-ui=glass] [data-gl],[data-ui=glass] .kk,[data-ui=glass] .mnav .iconbtn{box-shadow:var(--rim);border:0}
 [data-ui=glass] [data-gl]{background:rgba(var(--gt),calc(var(--ga) + var(--ft,0)))}
 [data-ui=glass] .iconbtn{color:var(--text);width:44px;height:44px}
@@ -380,12 +378,12 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 .galert{display:flex;align-items:center;gap:9px;margin-top:11px;padding:4px;font-size:14px;font-weight:650;cursor:pointer;min-height:40px}
 .galert svg{width:18px;height:18px;flex:none}.galert span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .glist{position:relative;margin:8px -8px 0}
-.grow1{display:flex;align-items:center;gap:12px;height:60px;padding:0 30px;cursor:pointer}
+.grow1{display:flex;align-items:center;gap:12px;height:60px;padding:0 12px;cursor:pointer}
+.grow1+.grow1{box-shadow:0 -1px 0 color-mix(in srgb,var(--text) 9%,transparent)}
 .grow1>div:first-child{flex:1;min-width:0}
 .grow1 .n{font-size:18px;font-weight:750;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .grow1 .sm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grow1 .a{font-size:18px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rlens{--ga:0!important;position:absolute;left:0;right:0;top:-2px;height:64px;border-radius:32px;pointer-events:none}
 .gqa{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
 .gqa button{height:54px;border-radius:27px;border:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;font-weight:700;cursor:pointer;padding:0 6px;white-space:nowrap}
 .gqa svg{width:19px;height:19px;flex:none}
@@ -413,8 +411,8 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 /* menu: smoked clear glass with white text, in light and dark */
 [data-ui=glass] .side{--text:#fff;--muted:rgba(255,255,255,.76);--line:rgba(255,255,255,.18);--soft:rgba(255,255,255,.17);--acc:#fff;--on:#15171b;--out:#ffb4af;--outbg:rgba(255,120,110,.24);
   --sa:calc(.55 + var(--ft,0)*1.75);color:#fff;
-  background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 26%,transparent 48%,transparent 74%,rgba(255,255,255,.10)),rgba(20,24,30,var(--sa));
-  box-shadow:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.8),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),inset 9px 12px 22px -12px rgba(255,255,255,.55),inset -10px -14px 26px -16px rgba(255,255,255,.45),0 14px 40px rgba(0,0,0,.35);border:0}
+  background:rgba(20,24,30,var(--sa));
+  box-shadow:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.8),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),0 14px 40px rgba(0,0,0,.35);border:0}
 [data-ui=glass][data-mode=dark] .side{--sa:calc(.46 + var(--ft,0)*2)}
 [data-ui=glass] .side .nav.on{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1));box-shadow:inset 1px 1.3px 1px -.4px rgba(255,255,255,.85),inset -1px -1.3px 1px -.4px rgba(255,255,255,.45),inset 0 0 0 .7px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.18)}
 [data-ui=glass] .side .navr{font-size:12px}
@@ -431,9 +429,6 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
   [data-ui=glass] .app{grid-template-columns:300px 1fr}
   [data-ui=glass] .side{top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px;border-radius:30px;padding:20px 14px}
   [data-ui=glass] main{padding-left:48px}
-  /* soft neutral bands behind the menu, so there is something for the glass to bend */
-  [data-ui=glass] body::after{content:"";position:fixed;z-index:-1;left:0;top:0;bottom:0;width:330px;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 70px,rgba(70,66,58,.28) 120px 150px,transparent 205px 250px);-webkit-mask:linear-gradient(90deg,transparent 2%,#000 12%,#000 82%,transparent 93%);mask:linear-gradient(90deg,transparent 2%,#000 12%,#000 82%,transparent 93%)}
-  [data-ui=glass][data-mode=dark] body::after{background:repeating-linear-gradient(118deg,transparent 0 70px,rgba(255,255,255,.2) 120px 150px,transparent 205px 250px)}
 }
 [data-ui=glass] .clarity{display:block;padding:2px 14px 6px}
 .clarity .between{font-size:12px;color:rgba(255,255,255,.76);font-weight:600}
@@ -444,16 +439,16 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 .clarity input::-moz-range-thumb{width:38px;height:24px;border:0;border-radius:99px;background:#fff}
 
 /* ---------- glass on every other page ---------- */
-:root[data-ui=glass]{--pane:linear-gradient(150deg,rgba(255,255,255,calc(.62 + var(--ft,0))),rgba(255,255,255,calc(.26 + var(--ft,0)*2)) 55%,rgba(255,255,255,calc(.44 + var(--ft,0)*2)));
-  --well:rgba(70,62,48,.075);--wellsh:inset 0 1.5px 4px rgba(50,42,28,.2),inset 0 -1px 0 rgba(255,255,255,.85),inset 0 0 0 .7px rgba(50,42,28,.1);
+:root[data-ui=glass]{--pane:linear-gradient(180deg,rgba(255,255,255,calc(.56 + var(--ft,0))),rgba(255,255,255,calc(.42 + var(--ft,0)*2)));
+  --well:rgba(70,62,48,.075);--wellsh:inset 0 1.5px 2px rgba(50,42,28,.16),inset 0 -1px 0 rgba(255,255,255,.85),inset 0 0 0 .7px rgba(50,42,28,.1);
   --pill:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.55));--key:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.3));
   --prim:linear-gradient(180deg,rgba(58,62,70,.93),rgba(18,20,24,.93));--sheet:rgba(252,250,245,.74);
-  --rim2:inset .8px 1px .6px -.2px #fff,inset -.8px -1px .6px -.2px rgba(255,255,255,.9),inset 0 0 0 .7px rgba(40,36,28,.13),0 2px 7px rgba(50,44,30,.11)}
-:root[data-ui=glass][data-mode=dark]{--pane:linear-gradient(150deg,rgba(255,255,255,calc(.13 + var(--ft,0)*.5)),rgba(255,255,255,calc(.035 + var(--ft,0)*.5)) 55%,rgba(255,255,255,calc(.075 + var(--ft,0)*.5)));
-  --well:rgba(0,0,0,.26);--wellsh:inset 0 1.5px 4px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 0 0 .7px rgba(255,255,255,.1);
+  --rim2:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 .7px rgba(40,36,28,.14),0 2px 4px rgba(50,44,30,.1)}
+:root[data-ui=glass][data-mode=dark]{--pane:linear-gradient(180deg,rgba(255,255,255,calc(.085 + var(--ft,0)*.5)),rgba(255,255,255,calc(.05 + var(--ft,0)*.5)));
+  --well:rgba(0,0,0,.26);--wellsh:inset 0 1.5px 2px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 0 0 .7px rgba(255,255,255,.1);
   --pill:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.14));--key:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.06));
   --prim:linear-gradient(180deg,rgba(255,255,255,.96),rgba(214,217,225,.9));--sheet:rgba(28,30,36,.6);
-  --rim2:inset .8px 1px .6px -.2px rgba(255,255,255,.6),inset -.8px -1px .6px -.2px rgba(255,255,255,.3),inset 0 0 0 .7px rgba(255,255,255,.13),0 2px 7px rgba(0,0,0,.25)}
+  --rim2:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 .8px rgba(255,255,255,.2)}
 [data-ui=glass] main .card,[data-ui=glass] .fav{background:var(--pane);border:0;box-shadow:var(--rim)}
 [data-ui=glass] .card{border-radius:28px}[data-ui=glass] .fav{border-radius:24px;padding:10px 15px}
 [data-ui=glass] .favs{padding:4px 4px 26px;margin:0 -4px -20px}
@@ -491,14 +486,14 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 /* bars are filled glass tubes */
 [data-ui=glass] .pbar,[data-ui=glass] .flow{height:12px;background:var(--well);box-shadow:var(--wellsh)}
 [data-ui=glass] .pbar b,[data-ui=glass] .flow b{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 48%,rgba(0,0,0,.12));box-shadow:inset 0 0 0 .6px rgba(255,255,255,.35)}
-[data-ui=glass] .tic,[data-ui=glass] .dot,[data-ui=glass] .pp{border-radius:50%;box-shadow:inset .8px 1.1px 1px -.2px rgba(255,255,255,.85),inset -.8px -1px 1px -.2px rgba(255,255,255,.45)}
-[data-ui=glass][data-mode=dark] .tic{box-shadow:inset .8px 1.1px 1px -.2px rgba(255,255,255,.45),inset -.8px -1px 1px -.2px rgba(255,255,255,.2)}
+[data-ui=glass] .tic,[data-ui=glass] .dot,[data-ui=glass] .pp{border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+[data-ui=glass][data-mode=dark] .tic{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 [data-ui=glass] .cday{border-radius:15px;padding:6px 6px}
 [data-ui=glass] .cday.today{box-shadow:var(--rim2),0 0 0 1.5px var(--text)}[data-ui=glass] .cday.sel{box-shadow:var(--rim2),0 0 0 2px var(--acc)}
 [data-ui=glass] .cfbox,[data-ui=glass] .banner{border:0;border-radius:20px;background:var(--well);box-shadow:var(--wellsh)}
 /* pop-ups float over the page as thick glass */
-[data-ui=glass] dialog{background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 32%,transparent 75%,rgba(255,255,255,.16)),var(--sheet);border-radius:36px;box-shadow:var(--rim),0 20px 60px rgba(0,0,0,.28)}
-[data-ui=glass][data-mode=dark] dialog{background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 32%,transparent 75%,rgba(255,255,255,.06)),var(--sheet)}
+[data-ui=glass] dialog{background:var(--sheet);border-radius:36px;box-shadow:var(--rim),0 20px 60px rgba(0,0,0,.28)}
+[data-ui=glass][data-mode=dark] dialog{background:var(--sheet)}
 [data-ui=glass] dialog{--muted:#4d4b46}[data-ui=glass][data-mode=dark] dialog{--muted:#c2c4cc}
 [data-ui=glass] dialog::backdrop{background:rgba(12,12,14,.16)}
 [data-ui=glass] .grab{background:color-mix(in srgb,var(--text) 26%,transparent)}
@@ -509,9 +504,14 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
   [data-ui=glass] dialog[open]{animation-name:sheetUpG}[data-ui=glass] dialog.closing{animation-name:sheetDownG}[data-ui=glass] dialog.dragging{animation:none}
 }
 /* messages */
-[data-ui=glass] .toast{border-radius:99px;padding:13px 20px;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.2),transparent 50%),rgba(20,24,30,.66);box-shadow:inset 1px 1.4px 1px -.3px rgba(255,255,255,.8),inset -1px -1.4px 1px -.3px rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.28)}
-[data-ui=glass][data-mode=dark] .toast{background:linear-gradient(150deg,rgba(255,255,255,.2),transparent 50%),rgba(70,74,84,.6)}
+[data-ui=glass] .toast{border-radius:99px;padding:13px 20px;color:#fff;background:rgba(20,24,30,.66);box-shadow:inset 1px 1.4px 1px -.3px rgba(255,255,255,.8),inset -1px -1.4px 1px -.3px rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.28)}
+[data-ui=glass][data-mode=dark] .toast{background:rgba(70,74,84,.6)}
 [data-ui=glass][data-mode] .toast button{color:#a9d0ff!important}
+[data-ui=glass] .tabbar{-webkit-backdrop-filter:blur(calc(var(--fb,3px) + 2px));backdrop-filter:blur(calc(var(--fb,3px) + 2px))}
+[data-ui=glass] dialog,[data-ui=glass] .toast{-webkit-backdrop-filter:blur(calc(var(--fb,3px) + 4px));backdrop-filter:blur(calc(var(--fb,3px) + 4px))}
+@media (max-width:899px){[data-ui=glass] .side{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+/* days far down a long list aren't drawn until you scroll near them */
+[data-ui=glass] #txnList .card{content-visibility:auto;contain-intrinsic-size:auto 320px}
 </style>
 </head>
 <body>
@@ -809,7 +809,7 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 </dialog>
 
 <script>
-const VERSION = '1.8';
+const VERSION = '1.8.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Icons ---------- */
@@ -983,7 +983,7 @@ function toast(msg, undo){
     }
   };
   t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
-  document.body.appendChild(t); if (cfg.glass) pane(t); startTimer(undo ? 6000 : 2200);
+  document.body.appendChild(t); startTimer(undo ? 6000 : 2200);
 }
 
 /* ---------- In-app confirmation (replaces the browser's pop-up) ---------- */
@@ -1073,26 +1073,18 @@ function glassOn(el, minFrost = 0){
   }
   el.style.backdropFilter = `url(#${glFilters[key]})`;
 }
-// cards, boxes, pop-ups and messages on every page
-const PANES = '#pg-accounts .card,#pg-accounts>.btn,section:not([hidden]) .card,section:not([hidden]) .fav,#pg-activity:not([hidden])>input,#pg-activity:not([hidden]) .filters select,section:not([hidden]) .mnav .iconbtn,dialog[open],.toast';
-function pane(el){
-  const pop = el.matches('dialog,.toast');
-  if (!pop && el.offsetHeight > 1100){ el.style.backdropFilter = ''; return; }   // very long lists: shine only, so scrolling stays smooth
-  const o = el.dataset; if (!o.b){ o.b = pop ? 26 : 20; o.m = pop ? 46 : 38; }
-  glassOn(el, el.matches('dialog') ? .78 : pop ? .6 : 0);
-}
-// only what is on screen bends light; everything scrolled away rests
-const glSeen = new IntersectionObserver(list => { if (cfg.glass) list.forEach(({ target: el, isIntersecting: on }) => {
-  if (on){ pane(el); glSizes.observe(el); } else { el.style.backdropFilter = ''; glSizes.unobserve(el); } }); }, { rootMargin: '60px 0px' });
-const glSizes = new ResizeObserver(list => { if (cfg.glass) list.forEach(e => pane(e.target)); });
-function refreshGlass(reset){
-  if (reset || !cfg.glass){ $('#glDefs').innerHTML = ''; glFilters = {}; }
-  if (!cfg.glass){ glSizes.disconnect(); glSeen.disconnect(); $$('[data-gl],[data-glside],[data-b]').forEach(el => { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; }); return; }
-  if (Object.keys(glFilters).length > 80){ $('#glDefs').innerHTML = ''; glFilters = {}; }
-  $$('[data-gl]').forEach(el => glassOn(el));
-  glSizes.disconnect(); glSeen.disconnect();
-  $$(PANES).forEach(el => { if (el.matches('dialog,.toast')){ pane(el); glSizes.observe(el); } else glSeen.observe(el); });
-  glassOn(side, .74);   // the menu keeps a little blur so its text stays clear
+/* Bending light is heavy work, so only the phone menu does it, and only while it stands still.
+   Cards and buttons are painted to look like glass; the tab bar, pop-ups and messages use a light blur. */
+function bendMenu(){ if (cfg.glass && menuOpen() && matchMedia('(max-width:899px)').matches) glassOn(side, .74); }
+const restMenu = () => { side.style.backdropFilter = side.style.webkitBackdropFilter = ''; };
+function refreshGlass(){
+  const f = (cfg.frost || 0) / 100, r = document.documentElement.style;
+  $('#glDefs').innerHTML = ''; glFilters = {}; restMenu();
+  if (!cfg.glass) return;
+  const ft = x => (x * x * .2).toFixed(3);
+  r.setProperty('--ft', ft(f)); side.style.setProperty('--ft', ft(Math.max(f, .74)));
+  r.setProperty('--fb', (3 + f * f * 10).toFixed(1) + 'px');
+  bendMenu();
 }
 let glTimer;
 addEventListener('resize', () => { if (!cfg.glass) return; clearTimeout(glTimer); glTimer = setTimeout(() => { fitBalance(); placeTabs(); refreshGlass(true); }, 120); });
@@ -1153,10 +1145,11 @@ const side = $('#side'), scrim = $('#scrim');
 const menuOpen = () => side.classList.contains('open');
 function openMenu(){
   side.classList.add('open'); scrim.classList.add('open'); document.body.style.overflow = 'hidden';
+  if (cfg.glass) setTimeout(bendMenu, 440);
 }
 function closeMenu(){
   if (!menuOpen()) return;
-  side.classList.remove('open'); scrim.classList.remove('open'); document.body.style.overflow = '';
+  restMenu(); side.classList.remove('open'); scrim.classList.remove('open'); document.body.style.overflow = '';
 }
 
 /* Back button / back gesture.
@@ -1220,7 +1213,7 @@ function render(){
   ({ home: renderHome, accounts: renderAccounts, activity: renderActivity, calendar: renderCalendar, reports: renderReports, budgets: renderBudgets,
      loans: renderLoans, recurring: renderRecurring, categories: renderCategories, backup: renderBackup, settings: renderSettings })[page]();
   if (page === 'loans' && loanPerson) $('#title').textContent = loanPerson;
-  if (cfg.glass){ placeTabs(); refreshGlass(); }
+  if (cfg.glass) placeTabs();
 }
 
 /* ---------- Rows ---------- */
@@ -1375,7 +1368,7 @@ function glassHome(el, { total, main, others, tot, inM, outM, items }){
     ${others.map(c => `<div class="gother">+ ${money(tot[c], c)}</div>`).join('')}
     <div class="gflow" data-page="reports"><span class="in">In ${plain(inM)}</span><span class="out">Out ${plain(outM)}</span><span style="color:var(--muted);font-weight:600">${monthName(thisMonth(), { month: 'long' })}</span></div>
     ${first ? `<div class="galert" ${first.act ? `data-act="${first.act}"` : `data-page="${first.page}"`}><span>${first.icon}</span><span>${first.title}</span><span style="margin-left:auto;color:var(--muted)">›</span></div>` : ''}
-    ${rows.length ? `<div class="glist" id="glist">${rows.map(row).join('')}<div class="rlens" id="rlens" data-gl data-z=".06" data-b="12" data-m="7" data-max="0" aria-hidden="true"></div></div>`
+    ${rows.length ? `<div class="glist" id="glist">${rows.map(row).join('')}</div>`
       : `<div class="empty">No transactions yet. Tap Income or Expense to add one.</div>`}
     <div class="gqa">${[['in', 'Income'], ['out', 'Expense'], ['tr', 'Transfer']].map(a => `<button data-gl data-act="${a[0]}">${I[a[0]]}${a[1]}</button>`).join('')}</div>
     ${favsHTML()}
@@ -2274,7 +2267,6 @@ $$('dialog').forEach(d => {
     if (this.open){ this.classList.remove('closing', 'dragging'); this.style.transform = ''; nativeClose.call(this); }
     hideKeypads(); $$('.calcpv').forEach(p => p.textContent = '');
     nativeShow.call(this);
-    if (cfg.glass){ pane(this); glSizes.observe(this); }
   };
   d.close = function(v){
     if (!this.open || this.classList.contains('closing')) return;

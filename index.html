@@ -361,17 +361,15 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
   --rim:inset 1.2px 1.6px 1px -.4px rgba(255,255,255,.82),inset -1.2px -1.6px 1px -.4px rgba(255,255,255,.5),inset 0 0 0 .7px rgba(255,255,255,.2),inset 6px 8px 14px -10px rgba(255,255,255,.42),inset -6px -9px 16px -11px rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.3);
 }
 [data-ui=glass] body{background:transparent}
-[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--page)}
+[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--ribbons),var(--page)}
+:root[data-ui=glass]{--ribbons:repeating-linear-gradient(118deg,transparent 0 60px,rgba(92,84,70,.17) 105px 128px,transparent 172px 205px,rgba(255,255,255,.75) 236px 250px,transparent 290px)}
+:root[data-ui=glass][data-mode=dark]{--ribbons:repeating-linear-gradient(118deg,transparent 0 60px,rgba(255,255,255,.105) 105px 128px,transparent 172px 205px,rgba(0,0,0,.4) 236px 250px,transparent 290px)}
 [data-ui=glass] [data-gl],[data-ui=glass] .kk,[data-ui=glass] .mnav .iconbtn{box-shadow:var(--rim);border:0}
 [data-ui=glass] [data-gl]{background:rgba(var(--gt),calc(var(--ga) + var(--ft,0)))}
 [data-ui=glass] .iconbtn{color:var(--text);width:44px;height:44px}
 [data-ui=glass] .top{padding-bottom:16px}
 [data-ui=glass] .btn,[data-ui=glass] .kk{border-radius:99px}
-[data-ui=glass] .card{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
-[data-ui=glass][data-mode=dark] .card{box-shadow:none}
 [data-ui=glass] .fab{display:none!important}
-[data-ui=glass] .toast button{color:#93c5fd!important}
-[data-ui=glass][data-mode=dark] .toast button{color:#1d4ed8!important}
 
 /* dashboard */
 .gk{font-size:13px;font-weight:600;color:var(--muted);padding-left:4px}
@@ -444,6 +442,76 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 .clarity input::-moz-range-track{height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
 .clarity input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:24px;margin-top:-9px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .clarity input::-moz-range-thumb{width:38px;height:24px;border:0;border-radius:99px;background:#fff}
+
+/* ---------- glass on every other page ---------- */
+:root[data-ui=glass]{--pane:linear-gradient(150deg,rgba(255,255,255,calc(.62 + var(--ft,0))),rgba(255,255,255,calc(.26 + var(--ft,0)*2)) 55%,rgba(255,255,255,calc(.44 + var(--ft,0)*2)));
+  --well:rgba(70,62,48,.075);--wellsh:inset 0 1.5px 4px rgba(50,42,28,.2),inset 0 -1px 0 rgba(255,255,255,.85),inset 0 0 0 .7px rgba(50,42,28,.1);
+  --pill:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.55));--key:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.3));
+  --prim:linear-gradient(180deg,rgba(58,62,70,.93),rgba(18,20,24,.93));--sheet:rgba(252,250,245,.74);
+  --rim2:inset .8px 1px .6px -.2px #fff,inset -.8px -1px .6px -.2px rgba(255,255,255,.9),inset 0 0 0 .7px rgba(40,36,28,.13),0 2px 7px rgba(50,44,30,.11)}
+:root[data-ui=glass][data-mode=dark]{--pane:linear-gradient(150deg,rgba(255,255,255,calc(.13 + var(--ft,0)*.5)),rgba(255,255,255,calc(.035 + var(--ft,0)*.5)) 55%,rgba(255,255,255,calc(.075 + var(--ft,0)*.5)));
+  --well:rgba(0,0,0,.26);--wellsh:inset 0 1.5px 4px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 0 0 .7px rgba(255,255,255,.1);
+  --pill:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.14));--key:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.06));
+  --prim:linear-gradient(180deg,rgba(255,255,255,.96),rgba(214,217,225,.9));--sheet:rgba(28,30,36,.6);
+  --rim2:inset .8px 1px .6px -.2px rgba(255,255,255,.6),inset -.8px -1px .6px -.2px rgba(255,255,255,.3),inset 0 0 0 .7px rgba(255,255,255,.13),0 2px 7px rgba(0,0,0,.25)}
+[data-ui=glass] main .card,[data-ui=glass] .fav{background:var(--pane);border:0;box-shadow:var(--rim)}
+[data-ui=glass] .card{border-radius:28px}[data-ui=glass] .fav{border-radius:24px;padding:10px 15px}
+[data-ui=glass] .favs{padding:4px 4px 26px;margin:0 -4px -20px}
+[data-ui=glass] .list{padding:4px 16px}
+[data-ui=glass] .li{border-color:color-mix(in srgb,var(--text) 11%,transparent)}
+@keyframes pgInG{from{transform:translateY(12px)}}
+[data-ui=glass] .pg-in{animation-name:pgInG}
+/* buttons, chips, keys */
+[data-ui=glass] .btn,[data-ui=glass] .chip,[data-ui=glass] .emojis button,[data-ui=glass] .editbtn,[data-ui=glass] .kk,[data-ui=glass] .cday{border:0;background:var(--key);box-shadow:var(--rim2)}
+[data-ui=glass] .editbtn{border-radius:50%;color:var(--text)}[data-ui=glass] .emojis button{border-radius:50%}
+[data-ui=glass] .kk{transition:none}[data-ui=glass] .kk:active{transform:none;background:var(--pill)}
+[data-ui=glass] .btn.primary,[data-ui=glass] .chip.on{background:var(--prim);color:var(--on);box-shadow:inset .8px 1.1px .8px -.2px rgba(255,255,255,.65),inset -.8px -1px .8px -.2px rgba(255,255,255,.35),0 5px 14px rgba(20,18,12,.2)}
+[data-ui=glass] .side .addbtn{background:linear-gradient(180deg,#fff,rgba(255,255,255,.82));color:#15171b}
+[data-ui=glass] .btn.del{background:linear-gradient(180deg,rgba(205,52,70,.95),rgba(160,26,44,.95));color:#fff;box-shadow:inset .8px 1.1px .8px -.2px rgba(255,255,255,.7),inset -.8px -1px .8px -.2px rgba(255,255,255,.35),0 5px 14px rgba(120,20,30,.25)}
+[data-ui=glass] .chip.new{color:var(--muted)}
+[data-ui=glass] .chips{padding:6px;margin:0 -6px;max-height:176px}
+[data-ui=glass] .emojis button.on{background:var(--pill);box-shadow:var(--rim2),0 0 0 2px var(--acc)}
+/* typing boxes: wells pressed into the glass */
+[data-ui=glass] select,[data-ui=glass] input[type=text],[data-ui=glass] input[type=date]{border:0;border-radius:22px;padding:12px 17px;background-color:var(--well);box-shadow:var(--wellsh)}
+[data-ui=glass] select:focus,[data-ui=glass] input[type=text]:focus,[data-ui=glass] input[type=date]:focus,[data-ui=glass] .amtin.kpon{box-shadow:var(--wellsh),0 0 0 2px color-mix(in srgb,var(--acc) 60%,transparent)!important}
+[data-ui=glass]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%233c3a35' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E")}[data-ui=glass][data-mode=dark]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23e4e5ea' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E")}
+[data-ui=glass] select{-webkit-appearance:none;appearance:none;padding-right:36px;text-overflow:ellipsis;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+[data-ui=glass] select option{background:var(--card);color:var(--text)}
+[data-ui=glass] #pg-activity>input,[data-ui=glass] #pg-activity select{background-color:transparent;background-image:var(--pane);box-shadow:var(--rim);border-radius:24px}
+[data-ui=glass] #pg-activity select{background-image:var(--chev),var(--pane);background-repeat:no-repeat;background-position:right 14px center,0 0}
+[data-ui=glass] #pg-activity .filters{margin-top:10px}
+/* choices: a glass pill resting in a groove */
+[data-ui=glass] .seg{gap:0;padding:4px;border-radius:99px;background:var(--well);box-shadow:var(--wellsh)}
+[data-ui=glass] .seg label{border:0;border-radius:99px;color:var(--muted)}
+[data-ui=glass] .seg input:checked+label{background:var(--pill);color:var(--text);box-shadow:var(--rim2)}
+[data-ui=glass] .switch i,[data-ui=glass] .rowsw i{background:var(--well);box-shadow:var(--wellsh)}
+[data-ui=glass] .switch input:checked+i,[data-ui=glass] .rowsw input:checked+i{background:var(--prim)}
+[data-ui=glass] .switch i::after,[data-ui=glass] .rowsw i::after{background:linear-gradient(180deg,#fff,rgba(255,255,255,.86))}
+[data-ui=glass][data-mode=dark] .switch input:checked+i::after,[data-ui=glass][data-mode=dark] .rowsw input:checked+i::after{background:#1b1d22}
+/* bars are filled glass tubes */
+[data-ui=glass] .pbar,[data-ui=glass] .flow{height:12px;background:var(--well);box-shadow:var(--wellsh)}
+[data-ui=glass] .pbar b,[data-ui=glass] .flow b{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06) 48%,rgba(0,0,0,.12));box-shadow:inset 0 0 0 .6px rgba(255,255,255,.35)}
+[data-ui=glass] .tic,[data-ui=glass] .dot,[data-ui=glass] .pp{border-radius:50%;box-shadow:inset .8px 1.1px 1px -.2px rgba(255,255,255,.85),inset -.8px -1px 1px -.2px rgba(255,255,255,.45)}
+[data-ui=glass][data-mode=dark] .tic{box-shadow:inset .8px 1.1px 1px -.2px rgba(255,255,255,.45),inset -.8px -1px 1px -.2px rgba(255,255,255,.2)}
+[data-ui=glass] .cday{border-radius:15px;padding:6px 6px}
+[data-ui=glass] .cday.today{box-shadow:var(--rim2),0 0 0 1.5px var(--text)}[data-ui=glass] .cday.sel{box-shadow:var(--rim2),0 0 0 2px var(--acc)}
+[data-ui=glass] .cfbox,[data-ui=glass] .banner{border:0;border-radius:20px;background:var(--well);box-shadow:var(--wellsh)}
+/* pop-ups float over the page as thick glass */
+[data-ui=glass] dialog{background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 32%,transparent 75%,rgba(255,255,255,.16)),var(--sheet);border-radius:36px;box-shadow:var(--rim),0 20px 60px rgba(0,0,0,.28)}
+[data-ui=glass][data-mode=dark] dialog{background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 32%,transparent 75%,rgba(255,255,255,.06)),var(--sheet)}
+[data-ui=glass] dialog{--muted:#4d4b46}[data-ui=glass][data-mode=dark] dialog{--muted:#c2c4cc}
+[data-ui=glass] dialog::backdrop{background:rgba(12,12,14,.16)}
+[data-ui=glass] .grab{background:color-mix(in srgb,var(--text) 26%,transparent)}
+@keyframes sheetUpG{from{transform:translateY(calc(100% + 16px))}}
+@keyframes sheetDownG{to{transform:translateY(calc(100% + 16px))}}
+@media (max-width:899px){
+  [data-ui=glass] dialog,[data-ui=glass] #dlgConfirm{width:calc(100% - 16px);max-width:none;margin:auto 8px calc(8px + env(safe-area-inset-bottom));max-height:calc(92dvh - 8px);padding-bottom:18px;scrollbar-width:none}
+  [data-ui=glass] dialog[open]{animation-name:sheetUpG}[data-ui=glass] dialog.closing{animation-name:sheetDownG}[data-ui=glass] dialog.dragging{animation:none}
+}
+/* messages */
+[data-ui=glass] .toast{border-radius:99px;padding:13px 20px;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.2),transparent 50%),rgba(20,24,30,.66);box-shadow:inset 1px 1.4px 1px -.3px rgba(255,255,255,.8),inset -1px -1.4px 1px -.3px rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.28)}
+[data-ui=glass][data-mode=dark] .toast{background:linear-gradient(150deg,rgba(255,255,255,.2),transparent 50%),rgba(70,74,84,.6)}
+[data-ui=glass][data-mode] .toast button{color:#a9d0ff!important}
 </style>
 </head>
 <body>
@@ -741,7 +809,7 @@ dialog.closing::backdrop{animation:bdOut .22s ease forwards}
 </dialog>
 
 <script>
-const VERSION = '1.7.1';
+const VERSION = '1.8';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Icons ---------- */
@@ -915,7 +983,7 @@ function toast(msg, undo){
     }
   };
   t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
-  document.body.appendChild(t); startTimer(undo ? 6000 : 2200);
+  document.body.appendChild(t); if (cfg.glass) pane(t); startTimer(undo ? 6000 : 2200);
 }
 
 /* ---------- In-app confirmation (replaces the browser's pop-up) ---------- */
@@ -982,6 +1050,7 @@ function lensMap(w, h, r, b, m, z){
     const px = (i + .5) / q - w / 2, py = (j + .5) / q - h / 2, qx = Math.abs(px) - hx, qy = Math.abs(py) - hy; let nx, ny, d;
     if (qx > 0 && qy > 0){ const l = Math.hypot(qx, qy) || 1; nx = qx / l; ny = qy / l; d = r - l; } else if (qx > qy){ nx = 1; ny = 0; d = r - qx; } else { nx = 0; ny = 1; d = r - qy; }
     nx *= Math.sign(px) || 1; ny *= Math.sign(py) || 1;
+    if (!z && d >= b) continue;   // the flat middle doesn't bend
     const t = Math.min(1, Math.max(0, 1 - d / b)), g = (1 - Math.sqrt(1 - t * t)) * m, o = (j * W + i) * 2;   // steeper bend near the rim
     D[o] = -nx * g - px * z; D[o + 1] = -ny * g - py * z; mx = Math.max(mx, Math.abs(D[o]), Math.abs(D[o + 1]));
   }
@@ -1004,10 +1073,25 @@ function glassOn(el, minFrost = 0){
   }
   el.style.backdropFilter = `url(#${glFilters[key]})`;
 }
+// cards, boxes, pop-ups and messages on every page
+const PANES = '#pg-accounts .card,#pg-accounts>.btn,section:not([hidden]) .card,section:not([hidden]) .fav,#pg-activity:not([hidden])>input,#pg-activity:not([hidden]) .filters select,section:not([hidden]) .mnav .iconbtn,dialog[open],.toast';
+function pane(el){
+  const pop = el.matches('dialog,.toast');
+  if (!pop && el.offsetHeight > 1100){ el.style.backdropFilter = ''; return; }   // very long lists: shine only, so scrolling stays smooth
+  const o = el.dataset; if (!o.b){ o.b = pop ? 26 : 20; o.m = pop ? 46 : 38; }
+  glassOn(el, el.matches('dialog') ? .78 : pop ? .6 : 0);
+}
+// only what is on screen bends light; everything scrolled away rests
+const glSeen = new IntersectionObserver(list => { if (cfg.glass) list.forEach(({ target: el, isIntersecting: on }) => {
+  if (on){ pane(el); glSizes.observe(el); } else { el.style.backdropFilter = ''; glSizes.unobserve(el); } }); }, { rootMargin: '60px 0px' });
+const glSizes = new ResizeObserver(list => { if (cfg.glass) list.forEach(e => pane(e.target)); });
 function refreshGlass(reset){
   if (reset || !cfg.glass){ $('#glDefs').innerHTML = ''; glFilters = {}; }
-  if (!cfg.glass){ $$('[data-gl],[data-glside]').forEach(el => { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; }); return; }
+  if (!cfg.glass){ glSizes.disconnect(); glSeen.disconnect(); $$('[data-gl],[data-glside],[data-b]').forEach(el => { el.style.backdropFilter = el.style.webkitBackdropFilter = ''; }); return; }
+  if (Object.keys(glFilters).length > 80){ $('#glDefs').innerHTML = ''; glFilters = {}; }
   $$('[data-gl]').forEach(el => glassOn(el));
+  glSizes.disconnect(); glSeen.disconnect();
+  $$(PANES).forEach(el => { if (el.matches('dialog,.toast')){ pane(el); glSizes.observe(el); } else glSeen.observe(el); });
   glassOn(side, .74);   // the menu keeps a little blur so its text stays clear
 }
 let glTimer;
@@ -1023,7 +1107,7 @@ function wobble(el, k){
 }
 addEventListener('pointerdown', e => {
   if (!cfg.glass || calm.matches || e.button || !e.target.closest) return;
-  let el = e.target.closest('button,.nav'); if (!el || el.disabled || el.closest('.toast')) return;
+  let el = e.target.closest('button,.nav,.seg label,.cday'); if (!el || el.disabled || el.closest('.toast')) return;
   if (el.closest('.tabwrap')){ if (!el.classList.contains('on')) return; el = $('#tablens'); }
   const k = swell(el); pressed = { el, k, a: el.animate([{ scale: 1 }, { scale: 1 + k }], { duration: 150, easing: 'ease-out', fill: 'forwards' }) };
 }, true);
@@ -2190,6 +2274,7 @@ $$('dialog').forEach(d => {
     if (this.open){ this.classList.remove('closing', 'dragging'); this.style.transform = ''; nativeClose.call(this); }
     hideKeypads(); $$('.calcpv').forEach(p => p.textContent = '');
     nativeShow.call(this);
+    if (cfg.glass){ pane(this); glSizes.observe(this); }
   };
   d.close = function(v){
     if (!this.open || this.classList.contains('closing')) return;
